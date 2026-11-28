@@ -2,6 +2,7 @@ const translations = {
   pt: {
     lang: 'pt-BR',
     title: 'Marota — Pindobaçu, Bahia',
+    loaderLabel: 'Carregando conteúdo...',
     navHome: 'Início',
     navReviews: 'Avaliações',
     navGallery: 'Galeria',
@@ -78,6 +79,7 @@ const translations = {
   en: {
     lang: 'en',
     title: 'Marota — Pindobaçu, Bahia',
+    loaderLabel: 'Loading content...',
     navHome: 'Home',
     navReviews: 'Reviews',
     navGallery: 'Gallery',
@@ -154,6 +156,7 @@ const translations = {
   es: {
     lang: 'es',
     title: 'Marota — Pindobaçu, Bahia',
+    loaderLabel: 'Cargando contenido...',
     navHome: 'Inicio',
     navReviews: 'Reseñas',
     navGallery: 'Galería',
@@ -228,6 +231,21 @@ const translations = {
     footerCopyright: '© 2026 Comunidad de Marota. Hecho con <span class="heart">♥</span> para nuestra aldea.',
   }
 };
+
+const siteLoader = document.getElementById('siteLoader');
+siteLoader.hidden = false;
+
+function dismissSiteLoader() {
+  siteLoader.classList.add('is-hidden');
+  siteLoader.setAttribute('aria-busy', 'false');
+  siteLoader.setAttribute('aria-hidden', 'true');
+}
+
+if (document.readyState === 'complete') {
+  dismissSiteLoader();
+} else {
+  window.addEventListener('load', dismissSiteLoader, { once: true });
+}
 
 const langSelect = document.getElementById('langSelect');
 let currentWeatherCode = null;

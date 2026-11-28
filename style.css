@@ -13,6 +13,48 @@
   border: 0 !important;
 }
 
+/* From Uiverse.io by vk-uiux - https://uiverse.io/vk-uiux/neat-goat-26
+   MIT License, Copyright (c) vk-uiux (Vishal Kumar) */
+.site-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.site-loader[hidden] { display: none; }
+.site-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.site-loader__card {
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background-color: white;
+  text-align: center;
+}
+.site-loader__skeleton {
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, #ccc 0, rgb(229 229 229 / 90%) 40px, #ccc 80px);
+  background-size: 300%;
+  background-position: 100% 0;
+  animation: site-loader-shimmer 1.5s infinite;
+}
+.site-loader__title {
+  height: 15px;
+  margin-bottom: 15px;
+}
+.site-loader__description { height: 100px; }
+@keyframes site-loader-shimmer {
+  to { background-position: -100% 0; }
+}
+
 :root {
   --olive-deep: #3b4a2a;
   --olive: #556b2f;
