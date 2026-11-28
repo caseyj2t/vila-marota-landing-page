@@ -39,6 +39,7 @@ const translations = {
     infoDescription: 'Confira o endereço, a rota e o clima atual da comunidade de Marota.',
     weatherTitle: 'Clima atual',
     weatherCity: 'Marota, Pindobaçu',
+    weatherCelsius: 'Celsius',
     weatherFeels: 'Sensação',
     weatherHumidity: 'Umidade',
     weatherLoading: 'Consultando o clima...',
@@ -114,6 +115,7 @@ const translations = {
     infoDescription: 'Check the address, directions, and current weather in the Marota community.',
     weatherTitle: 'Current weather',
     weatherCity: 'Marota, Pindobaçu',
+    weatherCelsius: 'Celsius',
     weatherFeels: 'Feels like',
     weatherHumidity: 'Humidity',
     weatherLoading: 'Loading weather...',
@@ -189,6 +191,7 @@ const translations = {
     infoDescription: 'Consulta la dirección, la ruta y el clima actual de la comunidad de Marota.',
     weatherTitle: 'Clima actual',
     weatherCity: 'Marota, Pindobaçu',
+    weatherCelsius: 'Celsius',
     weatherFeels: 'Sensación',
     weatherHumidity: 'Humedad',
     weatherLoading: 'Consultando el clima...',
@@ -264,7 +267,6 @@ const weatherConditions = {
 function renderWeatherStatus() {
   const language = langSelect ? langSelect.value : 'pt';
   const description = document.getElementById('weather-description');
-  const icon = document.getElementById('weather-icon');
 
   if (weatherLoadState === 'loading') {
     description.textContent = translations[language].weatherLoading;
@@ -275,9 +277,17 @@ function renderWeatherStatus() {
     return;
   }
 
-  const [descriptionKey, emoji] = weatherConditions[currentWeatherCode] || ['weatherUnknown', '🌡️'];
+  const [descriptionKey] = weatherConditions[currentWeatherCode] || ['weatherUnknown', '🌡️'];
   description.textContent = translations[language][descriptionKey];
-  icon.textContent = emoji;
+}
+
+function renderWeatherDate(language) {
+  const date = new Intl.DateTimeFormat(translations[language].lang, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date());
+  document.getElementById('weather-date').textContent = date;
 }
 
 async function loadWeather() {
@@ -329,6 +339,7 @@ function applyLanguage(lang) {
     if (data[key]) el.alt = data[key];
   });
   if (langSelect) langSelect.value = lang;
+  renderWeatherDate(lang);
   renderWeatherStatus();
   localStorage.setItem('siteLang', lang);
 }

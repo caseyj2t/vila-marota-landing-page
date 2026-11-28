@@ -44,17 +44,32 @@
 
   <!-- ========= Hero ========= -->
   <section class="hero" id="hero">
+    <!-- From Uiverse.io by zanina-yassine - https://uiverse.io/zanina-yassine/neat-starfish-50
+    MIT License, Copyright (c) zanina-yassine (Yassine Zanina) -->
     <div class="weather-widget" id="weather-widget" aria-labelledby="weather-title">
-      <div class="weather-top">
-        <span class="weather-icon" id="weather-icon" aria-hidden="true">⛅</span>
-        <div class="weather-summary">
-          <h2 id="weather-title" data-i18n="weatherTitle">Clima atual</h2>
-          <p class="weather-city" data-i18n="weatherCity">Marota, Pindobaçu</p>
-          <p id="weather-description" role="status" aria-live="polite">Consultando o clima...</p>
+      <div class="weather-scene" aria-hidden="true">
+        <div class="weather-cloud weather-front">
+          <span class="weather-left-front"></span>
+          <span class="weather-right-front"></span>
         </div>
-        <strong id="weather-temp" class="weather-temp">--°</strong>
+        <span class="weather-sunshine"></span>
+        <span class="weather-sun"></span>
+        <div class="weather-cloud weather-back">
+          <span class="weather-left-back"></span>
+          <span class="weather-right-back"></span>
+        </div>
       </div>
 
+      <h2 id="weather-title" class="visually-hidden" data-i18n="weatherTitle">Clima atual</h2>
+      <div class="weather-card-header">
+        <span class="weather-city" data-i18n="weatherCity">Marota, Pindobaçu</span>
+        <span class="weather-date" id="weather-date"></span>
+      </div>
+      <p class="weather-description" id="weather-description" role="status" aria-live="polite">Consultando o clima...</p>
+      <strong id="weather-temp" class="weather-temp">--°</strong>
+      <div class="weather-temp-scale">
+        <span data-i18n="weatherCelsius">Celsius</span>
+      </div>
       <div class="weather-details">
         <span><span data-i18n="weatherFeels">Sensação</span>: <strong id="weather-feels">--°</strong></span>
         <span><span data-i18n="weatherHumidity">Umidade</span>: <strong id="weather-humidity">--%</strong></span>
